@@ -1,0 +1,51 @@
+{% extends "network/layout.html" %}
+
+{% load filters %}
+
+{% block body %}
+
+<h3>Following Posts</h3>
+
+<ul class="list-group" id="all-posts">
+    {% for onePost in followingPosts %}
+    {% with request.user|if_exists:onePost.likelist.all as i_liked %}
+    <li class="list-group-item mt-3" data-id="{{onePost.id}}">
+        <a href="{% url 'user_profile' onePost.user.id %}">
+            <h6 class="m-0">{{onePost.user}}</h6>
+        </a>
+        <small>{{onePost.created_at}}</small>
+        <p id="post-view-{{onePost.id}}">{{onePost.content}}</p>
+        <textarea class="form-control hidden" id="post-edit-{{onePost.id}}" rows="2">{{onePost.content}}</textarea>
+        <div class="text-right border-top">
+            <button type="button" class="btn btn-link post-like" data-id="{{onePost.id}}">
+                <span class="post-like-num">{{onePost.like_count}}</span>
+                {% if i_liked %}
+                <span class="post-like-label">Unlike</span>
+                {% else %}
+                <span class="post-like-label">Like</span>
+                {% endif %}
+            </button>
+            {% if request.user == onePost.user %}
+            <button type="button" class="btn btn-link post-edit" data-id="{{onePost.id}}">
+                <span>Edit</span>
+            </button>
+            {% endif %}
+        </div>
+    </li>
+    {% endwith %}
+    {% endfor %}
+</ul>
+<br>
+<nav aria-label="Page navigation example">
+    <ul class="pagination">
+        {% if has_previous %}
+        <li class="page-item"><a class="page-link" href="?page={{previous_page_number}}">Previous</a></li>
+        {% endif %}
+        {% if has_next %}
+        <li class="page-item"><a class="page-link" href="?page={{next_page_number}}">Next</a></li>
+        {% endif %}
+    </ul>
+</nav>
+<br>
+
+{% endblock %}

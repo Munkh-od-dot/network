@@ -1,0 +1,17 @@
+<a href="{% url 'user_profile' onePost.user.id %}">
+    <h6 class="m-0">{{onePost.user}}</h6>
+</a>
+<small>{{onePost.created_at}}</small>
+<p id="post-view-{{onePost.id}}">{{onePost.content}}</p>
+<textarea class="form-control hidden" id="post-edit-{{onePost.id}}" rows="2">{{onePost.content}}</textarea>
+<div class="text-right border-top">
+    <button type="button" class="btn btn-link post-like" data-id="{{onePost.id}}">
+        <span class="post-like-num">{{onePost.like_count}}</span>
+        <span class="post-like-label">Like</span>
+    </button>
+    {% if request.user == onePost.user %}
+    <button type="button" class="btn btn-link post-edit" data-id="{{onePost.id}}">
+        <span>Edit</span>
+    </button>
+    {% endif %}
+</div>

@@ -1,0 +1,18 @@
+.body {
+    padding: 10px 0;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.bg-container {
+    background-color: #eef5fc;
+}
+
+.follow-panel {
+    clear: both;
+    vertical-align: middle;
+    line-height: 40px;
+    font-size: 19px;
+}
